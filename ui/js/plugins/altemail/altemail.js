@@ -9,18 +9,18 @@ define([
   }
   return null;
   }
-  var fpemail_plugin = {};
-  // adds 'fpEmailAddress' field into user details facet
-  fpemail_plugin.add_fpemail_pre_op = function() {
+  var altemail_plugin = {};
+  // adds 'mailalternateaddress' field into user details facet
+  altemail_plugin.add_altemail_pre_op = function() {
   var facet = get_item(user_mod.entity_spec.facets, '$type', 'details');
   var section = get_item(facet.sections, 'name', 'contact');
   section.fields.push({
   $type: 'multivalued',
   name: 'mailalternateaddress',
-  label: 'Fedora Project email address'
+  label: 'E-mail Alias'
   });
   return true;
   };
-  phases.on('customization', fpemail_plugin.add_fpemail_pre_op);
-  return fpemail_plugin;
+  phases.on('customization', altemail_plugin.add_altemail_pre_op);
+  return altemail_plugin;
   });
