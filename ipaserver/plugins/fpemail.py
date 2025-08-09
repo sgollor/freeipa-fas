@@ -4,9 +4,9 @@ from ipalib import _
 
 takes_params = (
     Str('mailalternateaddress*',
-        cli_name='altemail',
-        label=_('E-mail Alias'),
-        doc=_('E-Mail Alias'),
+        cli_name='fpemail',
+        label=_('Fedora Project email address'),
+        doc=_('Fedora Project email address'),
         multivalue=True,
     ),
 )
